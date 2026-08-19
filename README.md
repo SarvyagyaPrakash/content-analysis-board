@@ -1,32 +1,65 @@
-# React + TypeScript + Vite
+# Content Scorecard
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A pre-publish marketing analytics tool that evaluates copy quality before you spend budget. Think of it as a "quality check" for your headlines, push notifications, and ads — before they go live.
 
-Currently, two official plugins are available:
+## The Problem It Solves
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Marketing teams face three common dilemmas before publishing:
 
-## React Compiler
+1. **Guessing based on gut** — "Is this hook strong enough?" becomes a subjective debate
+2. **Mistaking predictions for data** — AI scores presented as hard numbers, confusing junior marketers
+3. **Publishing blind** — testing live audiences waste ad spend on avoidable poor copy
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## What You Get
 
-## Expanding the Oxlint configuration
+### Section A: Calculated Metrics (100% deterministic)
+- Engagement Rate, CTR, Store Conversion Rate, CPI, CPA
+- Honest "Data Needed" state if metrics aren't provided
+- Indian gaming benchmarks (CPI: ₹15-₃5, CPA: ₹25-₅5, ER: 2.0-3.5%)
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+### Section B: AI-Estimated Qualitative Scores (0-100)
+- **Hook Strength** — scroll-stopping power of your opening line
+- **Brand Voice Fit** — alignment with your chosen tone (Witty, Playful, High-Energy, Deadpan, Formal)
+- **Shareability** — likelihood of peer-to-peer sharing
+- **CTA Clarity** — specificity and urgency of your closing directive
+- **Readability** — Flesch score, grade level, mobile scan time
+- **Suggested Copy Rewrite** — 1-click optimization with justification
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+### A/B/C Compare Mode
+- Side-by-side comparison of 2-3 copy variants
+- Matrix table showing key scores
+- Automatic winner recommendation
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## How to Use It (5 steps)
+
+1. **Choose content format & brand voice** — Select type (social post, push notification, ad copy, etc.) and target tone
+2. **Paste your copy** — Real-time word/counter updates as you type
+3. **Enter performance stats (optional)** — Reach, impressions, likes, installs, ad spend — or skip; the UI will show "Data Needed" if you omit them
+4. **Generate scorecard** — Click "Generate Content Scorecard" — scores appear in seconds
+5. **Compare variants** — Switch to "Compare Variants" mode to test 2-3 versions side-by-side before publishing
+
+## Key Features
+
+- **(?) Info buttons** on every metric/score — open modals explaining what it measures, how it's calculated, why it matters, and benchmark ranges
+- **Copy rewrite** — 1-click to copy optimized version with justification
+- **Preset scenarios** — Load realistic Indian gaming scenarios (matchday alerts, meme captions, championship copy, empty drafts) in one click
+- **Export report** — 1-click `.txt` report for Slack or campaign documentation
+- **AI provider config** — Switch between local NLP (no API keys needed), Local Ollama, or Hugging Face
+- **Brand voice selection** — 5 preset tones with alignment evaluation
+- **Content format selection** — 5 content types with appropriate scoring
+
+## Quick Benefits
+
+- Removes subjective "gut feeling" debates with structured heuristics
+- Distinguishes calculated metrics (Section A) from AI-estimated scores (Section B) — transparent epistemology
+- Pre-publish evaluation means no wasted ad spend on avoidably weak copy
+- Zero-cost, zero-setup default local engine runs entirely in the browser
+- Indian gaming benchmarks make it immediately relevant for mobile customer acquisition teams
+
+## Tech Stack (for reference)
+
+- React 19 + TypeScript + Vite
+- Tailwind CSS v4
+- Multi-tier AI engine: local heuristics → Local Ollama → Hugging Face
+- Oxlint for type-aware linting
+- 15+ reusable React components with full TypeScript typings
